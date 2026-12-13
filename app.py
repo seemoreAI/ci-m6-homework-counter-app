@@ -8,7 +8,7 @@ count = 0
 def hello():
     global count
     count = count + 1
-    return f'Hello! This Python app has been viewed {count} times.\n'
+    return f'Hello! This Python app has been viewed {count} times.And was deployed with ArgoCD\n'
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
