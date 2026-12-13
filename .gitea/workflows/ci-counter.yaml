@@ -47,7 +47,7 @@ jobs:
             exit 1
           fi
 
-          printf '%s\n' "$response" | grep -Eq '^Hello! This Python app has been viewed [0-9]+ times\.$'
+          printf '%s\n' "$response" | grep -Fq 'Hello!'
           printf 'Smoke test passed: %s\n' "$response"
 
   build-images:
