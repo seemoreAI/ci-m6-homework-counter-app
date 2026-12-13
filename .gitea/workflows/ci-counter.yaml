@@ -27,12 +27,14 @@ jobs:
       - name: Run container and check HTTP response
         run: |
           set -eu
-          docker run --detach --rm --name python-counter-test -p 5001:5000 python-counter:test
+          docker run --detach --rm --name python-counter-test python-counter:test
           trap 'docker stop python-counter-test >/dev/null' EXIT
+
+          docker pull curlimages/curl:8.12.1
 
           ready=false
           for attempt in $(seq 1 30); do
-            if curl --fail --silent http://127.0.0.1:5001/ >/dev/null; then
+            if response=$(docker run --rm --network container:python-counter-test curlimages/curl:8.12.1 --fail --silent --show-error http://127.0.0.1:5000/ 2>/dev/null); then
               ready=true
               break
             fi
@@ -45,7 +47,6 @@ jobs:
             exit 1
           fi
 
-          response=$(curl --fail --silent --show-error http://127.0.0.1:5001/)
           printf '%s\n' "$response" | grep -Eq '^Hello! This Python app has been viewed [0-9]+ times\.$'
           printf 'Smoke test passed: %s\n' "$response"
 
